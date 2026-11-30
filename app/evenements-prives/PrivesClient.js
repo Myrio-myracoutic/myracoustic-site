@@ -167,10 +167,14 @@ const ATOUTS = [
 
 // Avis réels uniquement (sources données par Myrio). Les fêtes d'abord, puis des mariages.
 const TESTIMONIALS = [
+  { name: 'Yannick et Marie-Hélène', event: "Noces d'or", stars: 5, source: 'Google', date: 'Novembre 2026',
+    text: "Exceptionnel..... le contact, la préparation, l'outil informatique fantastique, le suivi, le sérieux des rendez-vous, l'aide apportée à la préparation, tout y est ! Bravo pour le professionnalisme de Myrio ! Quand à la prestation, à la hauteur de nos attentes ! Nous avons vécu une soirée exceptionnelle, nos invités ont dansé jusqu'au bout de la nuit........ Merci Merci beaucoup. Grâce à vous, notre fête a été une réussite. Quel bonheur ! Continuer ! Bravo" },
   { name: 'Fanny Dupas', event: 'Soirée privée · 80 personnes', stars: 5, source: 'Google', date: 'Août 2026',
     text: "Un grand merci à Myrio pour une animation sans faille. A notre écoute, il a fait preuve d'une forte adaptabilité et a su mettre une ambiance au top. Un très bon professionnel et une belle personne qui plus est. Nous remercions également sa femme Virginie pour avoir préparé un rougail/saucisses de folie pour nos 80 convives avec une énergie incroyable et d'avoir pris également des vidéos et photos de la soirée pour des souvenirs inoubliables. Nous recommandons vivement ce professionnel...vous ne serez que ravis." },
   { name: 'Virginie.G', event: 'Anniversaire · 90 personnes', stars: 5, source: 'Bark',
     text: "J'ai fais appel à Myracoustic pour un anniversaire et nous avions été très satisfait de sa prestation. Personne a l'écoute, ambiance au top. Je recommande++++" },
+  { name: 'Dominique', event: 'Mariage', stars: 5, source: 'Google', date: 'Novembre 2026',
+    text: "Un immense merci à Myrio et Virginie pour votre prestation lors de notre mariage ! Tout s'est merveilleusement bien passé, et vous avez vraiment assuré du début à la fin. Grâce à votre professionnalisme, votre organisation et votre investissement, cette journée restera un magnifique souvenir pour nous. Un grand merci également pour les photos et la vidéo de notre mariage, qui nous permettront de revivre tous ces beaux moments encore et encore. Nous sommes vraiment ravis de vous avoir fait confiance pour un jour aussi important de notre vie. Nous vous recommandons les yeux fermés ! Encore merci pour tout, vous avez été au top !" },
   { name: 'Alexis et Ozanne', event: 'Mariage', stars: 5, source: 'Google', date: 'Août 2026',
     text: "C'est super agréable d'avoir Myrio à ses côté pour un mariage, il s'adapte vite, et est très attachant, merci pour tout je recommande !" },
   { name: 'Elsa', event: "Mariage d'Alexis & Ozanne", stars: 5, source: 'Google', date: 'Août 2026',
@@ -619,7 +623,7 @@ ${MARIAGE_BLOCS_CSS}
             Nos clients en parlent mieux que nous
           </p>
           <div style={{ maxWidth: 420, margin: '0 auto' }}>
-            <TestimonialCard {...TESTIMONIALS[0]} />
+            <TestimonialCard {...TESTIMONIALS.find((t) => t.name === 'Fanny Dupas')} />
           </div>
         </Reveal>
       </section>

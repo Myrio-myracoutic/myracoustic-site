@@ -15,6 +15,8 @@ import { gtagEvent } from '../lib/gtag';
 
 // Mêmes témoignages réels que /mariage (voir MariageClient.js) — jamais reformulés.
 const TESTIMONIALS = [
+  { name: 'Dominique', event: 'Mariage', stars: 5, source: 'Google', date: 'Novembre 2026',
+    text: "Un immense merci à Myrio et Virginie pour votre prestation lors de notre mariage ! Tout s'est merveilleusement bien passé, et vous avez vraiment assuré du début à la fin. Grâce à votre professionnalisme, votre organisation et votre investissement, cette journée restera un magnifique souvenir pour nous. Un grand merci également pour les photos et la vidéo de notre mariage, qui nous permettront de revivre tous ces beaux moments encore et encore. Nous sommes vraiment ravis de vous avoir fait confiance pour un jour aussi important de notre vie. Nous vous recommandons les yeux fermés ! Encore merci pour tout, vous avez été au top !" },
   { name: 'Carine et Sébastien', event: 'Mariage', stars: 5, source: 'Google', date: 'Juillet 2026',
     text: "Un immense merci à Myrio et sa femme Virginie qui nous ont clairement sauvé notre mariage. 2 semaines avant notre DJ initial nous a informé qu'il ne s'assurerait pas la prestation (pour des raisons de santé) et Myrio a été incroyable et rassurant. 2 semaines pour se caler avec nous et l'animation a été parfaite. Nous n'aurions pas pu espérer mieux. Vous voulez un évènement réussi en terme d'animation, Travaillez avec Myrio!" },
   { name: 'Alexis et Ozanne', event: 'Mariage', stars: 5, source: 'Google', date: 'Août 2026',

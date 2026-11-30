@@ -83,6 +83,8 @@ function TimelineStep({ index, total, when, title, text, highlight }) {
 
 // Mêmes avis réels que /mariage (voir MariageClient.js) — jamais reformulés.
 const TESTIMONIALS = [
+  { name: 'Dominique', event: 'Mariage', stars: 5, source: 'Google', date: 'Novembre 2026',
+    text: "Un immense merci à Myrio et Virginie pour votre prestation lors de notre mariage ! Tout s'est merveilleusement bien passé, et vous avez vraiment assuré du début à la fin. Grâce à votre professionnalisme, votre organisation et votre investissement, cette journée restera un magnifique souvenir pour nous. Un grand merci également pour les photos et la vidéo de notre mariage, qui nous permettront de revivre tous ces beaux moments encore et encore. Nous sommes vraiment ravis de vous avoir fait confiance pour un jour aussi important de notre vie. Nous vous recommandons les yeux fermés ! Encore merci pour tout, vous avez été au top !" },
   { name: 'Alexis et Ozanne', event: 'Mariage', stars: 5, source: 'Google', date: 'Août 2026',
     text: "C'est super agréable d'avoir Myrio à ses côté pour un mariage, il s'adapte vite, et est très attachant, merci pour tout je recommande !" },
   { name: 'Elsa', event: "Mariage d'Alexis & Ozanne", stars: 5, source: 'Google', date: 'Août 2026',

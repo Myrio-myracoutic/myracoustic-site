@@ -100,13 +100,13 @@ const JSON_LD = {
     "https://www.instagram.com/myracoustic.com_off/",
     "https://www.youtube.com/channel/UCwkJIzar5kZ30lZDRoQGCHg",
   ],
-  // Avis Google uniquement (le site affiche « ★ 5/5 sur Google »). Relevé sur la fiche le 19/11/2026 :
-  // 5,0 / 5, 6 avis. À mettre à jour quand de nouveaux avis arrivent. (Mariages.net : 5,0 / 5, 3 avis.)
+  // Avis Google uniquement (le site affiche « ★ 5/5 sur Google »). Relevé sur la fiche le 30/11/2026 :
+  // 5,0 / 5, 8 avis. À mettre à jour quand de nouveaux avis arrivent. (Mariages.net le 19/11 : 5,0 / 5, 3 avis.)
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "5",
     bestRating: "5",
-    reviewCount: "6",
+    reviewCount: "8",
   },
 };
 

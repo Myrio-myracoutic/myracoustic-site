@@ -26,7 +26,8 @@ export default function sitemap() {
     { path: '/dj-mariage-angers',          modifie: '2026-12-09', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/dj-mariage-saint-nazaire',   modifie: '2026-12-09', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/dj-mariage-rennes',          modifie: '2026-12-09', priority: 0.8, changeFrequency: 'monthly' },
-    { path: '/cgv',                        modifie: '2026-10-27', priority: 0.3, changeFrequency: 'yearly' },
+    { path: '/lieux-partenaires',          modifie: '2026-12-05', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/cgv',                       modifie: '2026-10-27', priority: 0.3, changeFrequency: 'yearly' },
     { path: '/mentions-legales',           modifie: '2026-06-07', priority: 0.3, changeFrequency: 'yearly' },
     { path: '/politique-confidentialite',  modifie: '2026-11-26', priority: 0.3, changeFrequency: 'yearly' },
   ];

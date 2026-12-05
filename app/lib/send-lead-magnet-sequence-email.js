@@ -1,6 +1,7 @@
 import { SEQUENCE_EMAILS } from './lead-magnet-sequence-data';
 import { apiFetch } from '@/app/lib/api-externe';
 import { etiquetteRelance } from '@/app/lib/desabonnement-core';
+import { VIEWPORT_EMAIL, PIED_EMAIL, boutonEmail } from './email-gabarit.js';
 
 const SENDER_EMAIL = 'contact@myracoustic.com';
 const CONTACT_URL = 'https://myracoustic.com/devis/mariage-contact';
@@ -16,38 +17,26 @@ export async function sendLeadMagnetSequenceEmail({ toEmail, firstName, step, id
   const unsubscribeUrl = `https://myracoustic.com/api/lead-magnet/unsubscribe?id=${id}`;
 
   const html = `
-<!DOCTYPE html><html lang="fr"><body style="margin:0;padding:0;background:#060e16;font-family:sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 20px;">
-<table width="560" cellpadding="0" cellspacing="0" style="background:#0d1b2a;border-radius:12px;overflow:hidden;">
+<!DOCTYPE html><html lang="fr">${VIEWPORT_EMAIL}<body style="margin:0;padding:0;background:#060e16;font-family:sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0d1b2a;border-radius:12px;overflow:hidden;">
 
-  <tr><td style="padding:32px 40px 24px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.07);">
+  <tr><td style="padding:32px 32px 24px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.07);">
     <img src="https://myracoustic.com/logo.png" alt="Myracoustic" height="60" style="height:60px;display:block;margin:0 auto 10px;" />
     <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.25);font-style:italic;">De la vibration sonore à la magie lumineuse</p>
   </td></tr>
 
-  <tr><td style="padding:40px 40px 32px;">
+  <tr><td style="padding:40px 32px 32px;">
     <p style="color:rgba(255,255,255,0.6);font-size:15px;margin:0 0 20px;">Bonjour${prenom ? ` ${prenom}` : ''},</p>
 
     <h2 style="color:#ffffff;font-size:19px;font-weight:700;margin:0 0 20px;line-height:1.3;">${content.title}</h2>
 
     ${content.body.map(p => `<p style="color:rgba(255,255,255,0.8);font-size:14.5px;line-height:1.8;margin:0 0 16px;">${p}</p>`).join('')}
 
-    <table cellpadding="0" cellspacing="0" style="margin:24px auto 0;">
-      <tr><td style="background:#b8ef0b;border-radius:8px;padding:13px 30px;text-align:center;">
-        <a href="${CONTACT_URL}" style="color:#060e16;font-size:14.5px;font-weight:700;text-decoration:none;">
-          Parler de mon projet →
-        </a>
-      </td></tr>
-    </table>
+    ${boutonEmail(CONTACT_URL, 'Parler de mon projet →', { marge: '24px auto 0' })}
   </td></tr>
 
-  <tr><td style="padding:24px 40px;border-top:1px solid rgba(255,255,255,0.07);text-align:center;">
-    <p style="color:rgba(255,255,255,0.35);font-size:13px;font-weight:600;margin:0 0 6px;">Myracoustic — Son, Lumière, Vidéo &amp; DJ</p>
-    <p style="color:rgba(255,255,255,0.2);font-size:11px;margin:0 0 10px;">07 68 53 33 08 · contact@myracoustic.com · myracoustic.com</p>
-    <p style="color:rgba(255,255,255,0.18);font-size:10.5px;margin:0;">
-      <a href="${unsubscribeUrl}" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Ne plus recevoir ces emails</a>
-    </p>
-  </td></tr>
+  ${PIED_EMAIL}
 
 </table></td></tr></table>
 </body></html>`;

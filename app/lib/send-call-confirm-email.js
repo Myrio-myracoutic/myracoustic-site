@@ -1,5 +1,6 @@
 import { apiFetch } from '@/app/lib/api-externe';
 import { emailVisioConfirmation, INFO_ENREGISTREMENT_APPEL } from '@/app/lib/rendez-vous-visio';
+import { VIEWPORT_EMAIL, PIED_EMAIL, boutonEmail } from './email-gabarit.js';
 /* Emails autour du créneau d'appel — programmation, modification, annulation.
    Envoyés au moment de l'action (tunnel public, app/lib/call-booking.js).
    Best-effort partout : une panne d'envoi
@@ -19,21 +20,18 @@ export function fmtSlotDateTime(date, time) {
 // Cadre des emails aux couleurs Myracoustic (logo, fond sombre, pied de page), repris aussi par
 // la confirmation de demande pro (lib/pro-demande-email.js).
 export function emailShell(bodyHtml) {
-  return `<!DOCTYPE html><html lang="fr"><body style="margin:0;padding:0;background:#060e16;font-family:sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 20px;">
-<table width="560" cellpadding="0" cellspacing="0" style="background:#0d1b2a;border-radius:12px;overflow:hidden;">
+  return `<!DOCTYPE html><html lang="fr">${VIEWPORT_EMAIL}<body style="margin:0;padding:0;background:#060e16;font-family:sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#0d1b2a;border-radius:12px;overflow:hidden;">
 
-  <tr><td style="padding:32px 40px 24px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.07);">
+  <tr><td style="padding:32px 32px 24px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.07);">
     <img src="https://myracoustic.com/logo.png" alt="Myracoustic" height="60" style="height:60px;display:block;margin:0 auto 10px;" />
     <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.5px;font-style:italic;">De la vibration sonore à la magie lumineuse</p>
   </td></tr>
 
-  <tr><td style="padding:40px 40px 32px;">${bodyHtml}</td></tr>
+  <tr><td style="padding:40px 32px 32px;">${bodyHtml}</td></tr>
 
-  <tr><td style="padding:24px 40px;border-top:1px solid rgba(255,255,255,0.07);text-align:center;">
-    <p style="color:rgba(255,255,255,0.35);font-size:13px;font-weight:600;margin:0 0 6px;">Myracoustic — Son, Lumière, Vidéo &amp; DJ</p>
-    <p style="color:rgba(255,255,255,0.2);font-size:11px;margin:0;line-height:1.7;">07 68 53 33 08 · contact@myracoustic.com · myracoustic.com</p>
-  </td></tr>
+  ${PIED_EMAIL}
 
 </table></td></tr></table>
 </body></html>`;
@@ -98,11 +96,7 @@ export async function sendBookingLinkEmail({ toEmail, firstName, topic = 'de vot
     <p style="color:rgba(255,255,255,0.8);font-size:15px;line-height:1.8;margin:0 0 28px;">
       Pour échanger ${topic}, choisissez le moment qui vous arrange le mieux — ça prend une minute.
     </p>
-    <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
-      <tr><td style="background:#b8ef0b;border-radius:8px;padding:14px 32px;text-align:center;">
-        <a href="${bookingUrl}" style="color:#060e16;font-size:15px;font-weight:700;text-decoration:none;">Choisir mon créneau →</a>
-      </td></tr>
-    </table>
+    ${boutonEmail(bookingUrl, 'Choisir mon créneau →', { marge: '0 auto' })}
   `);
   await sendBrevoEmail({ toEmail, firstName, subject: 'Choisissez votre créneau d\'appel — Myracoustic', html });
 }

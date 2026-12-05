@@ -7,6 +7,7 @@
    avant » et les e-mails. E-mails revus avec ui-ux-pro-max : texte en 16 px, largeur fluide, un seul
    bouton principal de 48 px de haut, liens secondaires discrets, pas d'émoji, charte inchangée. */
 import { escapeHtml } from './html-escape.js';
+import { PIED_EMAIL, boutonEmail } from './email-gabarit.js';
 
 export const PLATEFORME_URL = 'https://app.myracoustic.com';
 
@@ -189,9 +190,7 @@ function cadre({ apercu, corps }) {
     </p>
   </td></tr>
 
-  <tr><td style="padding:20px 32px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;">
-    <p style="color:rgba(255,255,255,0.55);font-size:12px;line-height:1.7;margin:0;">07 68 53 33 08 · contact@myracoustic.com · myracoustic.com</p>
-  </td></tr>
+  ${PIED_EMAIL}
 
 </table></td></tr></table>
 </body></html>`;
@@ -217,11 +216,7 @@ const paragraphe = (texte) => `
     <p style="color:rgba(255,255,255,0.85);font-size:16px;line-height:1.7;margin:0 0 24px;">${texte}</p>`;
 
 const bouton = (url, texte) => `
-    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
-      <tr><td style="background:#b8ef0b;border-radius:8px;">
-        <a href="${escapeHtml(url)}" style="display:inline-block;padding:14px 28px;color:#060e16;font-size:16px;font-weight:700;line-height:20px;text-decoration:none;">${texte}</a>
-      </td></tr>
-    </table>`;
+    ${boutonEmail(escapeHtml(url), `${texte}`, { marge: '0 0 24px' })}`;
 
 const lienDiscret = (url, texte) =>
   `<a href="${escapeHtml(url)}" style="display:inline-block;padding:10px 0;color:#b8ef0b;font-weight:700;text-decoration:underline;white-space:nowrap;">${texte}</a>`;

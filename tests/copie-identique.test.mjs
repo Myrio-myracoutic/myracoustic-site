@@ -1,4 +1,5 @@
-// Le cœur du module d'appels externes et les règles du rendez-vous en visio existent en deux
+// Le cœur du module d'appels externes, les règles du rendez-vous en visio et le gabarit commun des
+// e-mails (cadre, bouton, pied de page) existent en deux
 // exemplaires (site et plateforme, deux dépôts déployés séparément). Ce test échoue dès qu'ils
 // divergent : modifier les deux ensemble.
 // Ignoré si le dossier plateforme/ n'est pas à côté (ex. copie isolée du site).
@@ -12,6 +13,7 @@ const ici = path.dirname(fileURLToPath(import.meta.url));
 const copies = [
   ['app/lib/api-externe-core.js', '../plateforme/lib/api-externe-core.js'],
   ['app/lib/desabonnement-core.js', '../plateforme/lib/desabonnement-core.js'],
+  ['app/lib/email-gabarit.js', '../plateforme/lib/email-gabarit.js'],
   ['app/lib/html-escape.js', '../plateforme/lib/html-escape.js'],
   ['app/lib/rendez-vous-visio.js', '../plateforme/lib/rendez-vous-visio.js'],
 ];

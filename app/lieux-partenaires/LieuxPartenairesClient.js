@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check, Mail, MapPin } from 'lucide-react';
 import { SectionLabel } from '../components/AnimatedWave';
 import { gtagEvent } from '../lib/gtag';
@@ -7,8 +8,8 @@ import { LIEUX } from './lieux';
 
 /* Lieux de réception partenaires (05/12/2026).
    Mise en page en liste d'une colonne : une fiche par lieu, pleine largeur, qui tient aussi
-   bien avec un seul lieu qu'avec quinze. Pas de photo (autorisation écrite nécessaire),
-   pas de distance. Les données sont dans ./lieux.js. */
+   bien avec un seul lieu qu'avec quinze. Photo facultative sous le nom du lieu, seulement avec
+   l'accord écrit du lieu et le nom du photographe ; pas de distance. Les données sont dans ./lieux.js. */
 
 const CSS = `
   .lp-focus:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
@@ -27,7 +28,7 @@ const CSS = `
     .lp-reperes { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   }
   @media (min-width: 900px) {
-    .lp-fiche { grid-template-columns: minmax(220px, 1fr) 2fr; gap: 48px; }
+    .lp-fiche { grid-template-columns: minmax(260px, 1fr) 1.7fr; gap: 48px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .lp-lien, .lp-texte-lien { transition: none; }
@@ -44,7 +45,7 @@ const etiquette = {
   textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 600,
 };
 
-function FicheLieu({ lieu }) {
+function FicheLieu({ lieu, premier }) {
   return (
     <article
       aria-labelledby={`lieu-${lieu.id}`}
@@ -65,6 +66,27 @@ function FicheLieu({ lieu }) {
         }}>
           {lieu.nom}
         </h3>
+        {lieu.photo && (
+          <figure style={{ marginTop: 20 }}>
+            <Image
+              src={lieu.photo.src}
+              width={lieu.photo.largeur}
+              height={lieu.photo.hauteur}
+              alt={lieu.photo.alt}
+              sizes="(min-width: 900px) 360px, 100vw"
+              preload={premier}
+              style={{
+                display: 'block', width: '100%', height: 'auto', aspectRatio: '3 / 2',
+                objectFit: 'cover', borderRadius: 8,
+              }}
+            />
+            {lieu.photo.credit && (
+              <figcaption style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 8 }}>
+                Photo{'\u00a0'}: {lieu.photo.credit}
+              </figcaption>
+            )}
+          </figure>
+        )}
       </div>
 
       <div>
@@ -125,8 +147,8 @@ export default function LieuxPartenairesClient() {
         <section aria-labelledby="titre-liste" style={{ marginBottom: 80 }}>
           <h2 id="titre-liste" style={titreSection}>Nos lieux partenaires</h2>
           <ul style={{ listStyle: 'none', display: 'grid', gap: 20 }}>
-            {LIEUX.map((lieu) => (
-              <li key={lieu.id}><FicheLieu lieu={lieu} /></li>
+            {LIEUX.map((lieu, i) => (
+              <li key={lieu.id}><FicheLieu lieu={lieu} premier={i === 0} /></li>
             ))}
           </ul>
         </section>

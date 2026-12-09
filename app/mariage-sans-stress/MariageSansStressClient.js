@@ -375,7 +375,7 @@ ${MARIAGE_BLOCS_CSS}
               fontFamily: 'var(--font-display), sans-serif', fontSize: 'clamp(16px,2vw,20px)', fontWeight: 700,
               lineHeight: 1.3, marginBottom: 36, minHeight: 56,
             }}>
-              <Typewriter words={TYPEWRITER_WORDS} />
+              <Typewriter words={p?.hero.mots ?? TYPEWRITER_WORDS} />
             </p>
             {/* Sur mobile, un seul CTA accessible en permanence (barre fixe en bas) —
                 celui-ci ferait doublon avec elle, retiré sur ce breakpoint. */}

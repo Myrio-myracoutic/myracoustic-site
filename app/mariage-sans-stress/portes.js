@@ -1,4 +1,4 @@
-import { Users, Armchair, UtensilsCrossed, MailOpen, ListMusic, ListChecks, Camera, UserPlus, MapPin } from 'lucide-react';
+import { Users, Armchair, UtensilsCrossed, MailOpen, ListMusic, ListChecks, Camera, UserPlus, MapPin, Ban, Mic } from 'lucide-react';
 
 /* Portes d'entrée (16/11, demande de Myrio) : des pages qui captent une autre recherche que
    « dj mariage » — un outil pour organiser son mariage, un vidéaste, un photobooth — et montrent
@@ -119,6 +119,111 @@ export const PORTES = {
         a: "Non. Chaque invité reçoit un lien personnel : il répond à l'invitation, choisit son menu et propose ses chansons, sans rien installer." },
       { q: "Peut-on imprimer le plan de table et la feuille pour le traiteur ?",
         a: "Oui. Le plan de table s'imprime, et la feuille pour le traiteur reprend le nombre de couverts, le total par plat et les allergies." },
+    ],
+  },
+
+  /* Porte « mariage mixte » (09/12, demande de Myrio) : un DJ pour un couple de deux cultures.
+     Page indexée : /dj-mariage-mixte. Ici, pas d'écrans à parcourir : une méthode en étapes
+     (`etapes`), illustrée par une capture réelle de l'application (`visuel`).
+
+     Règle de contenu : la page décrit notre façon de préparer la soirée (playlists, propositions
+     des invités, déroulé, accès des proches, micro), le tout vérifiable dans
+     docs/plateforme-fonctionnement.md et plateforme/lib/pack-contents.js. Elle ne cite aucune
+     culture, aucune langue et aucun mariage précis : à ajouter seulement sur indication de Myrio
+     (rien d'inventé). La cérémonie n'est pas citée non plus : sa sonorisation est en option dans
+     la première formule. */
+  mixte: {
+    slug: 'mixte',
+    suivi: 'porte_mixte',
+    navLabel: 'Deux cultures',
+    hero: {
+      label: 'DJ mariage mixte',
+      titre: "Deux cultures, deux familles, une seule piste de danse.",
+      sousTitre: "Votre DJ pour un mariage mixte autour de Nantes, Rennes et Angers. Vos deux répertoires et vos traditions, préparés avec vous. Son, lumière et film de votre soirée : tout compris.",
+      // Phrases qui défilent sous le titre (à la place de celles de /mariage-sans-stress).
+      mots: [
+        'Vos deux répertoires dans la même soirée',
+        'Vos traditions à leur place',
+        'Vos deux familles sur la piste',
+        'Une soirée dont vous profitez vraiment',
+      ],
+    },
+    section: {
+      id: 'deux-cultures',
+      label: 'Mariage mixte',
+      titre: 'Vos deux cultures, réunies dans la même soirée',
+      intro: "Un mariage mixte, ce sont deux répertoires, deux façons de faire la fête et des invités qui ne se connaissent pas encore. Tout se prépare avec vous, bien avant le jour J.",
+      etapes: [
+        { titre: 'On commence par vous écouter',
+          texte: "Un premier rendez-vous en visio, gratuit. Vous nous parlez de vos deux familles, des moments qui comptent pour chacune et de ce que vous ne voulez surtout pas entendre." },
+        { titre: 'Vos deux répertoires, dans vos playlists',
+          texte: "Dans votre application, chacun ajoute ses titres, en écoutant un extrait avant de choisir. Vos invités proposent aussi leurs chansons : à vous d'accepter ou de refuser." },
+        { titre: 'Vos traditions, à leur place dans la soirée',
+          texte: "Une entrée en musique, une danse de famille, un chant : vous l'inscrivez dans le déroulé de votre soirée, avec sa musique et vos consignes." },
+        { titre: 'Le jour J, Myrio lit la piste',
+          texte: "Il suit le déroulé prévu avec vous, puis adapte la musique en direct, selon la réaction de vos invités." },
+      ],
+      visuel: {
+        src: '/app-playlist-propositions.webp',
+        alt: "Application Myracoustic sur téléphone : chansons proposées par les invités, à accepter ou refuser, au-dessus de la playlist de la soirée",
+        legende: "Un écran de l'application : les chansons proposées par vos invités, à accepter ou à refuser.",
+      },
+      // Contenu détaillé : ce que cherche quelqu'un qui tape « dj mariage mixte ». L'introduction
+      // se lit seule (définition), chaque bloc répond à une inquiétude précise du couple.
+      details: {
+        titre: "DJ pour mariage mixte : comment se prépare la soirée",
+        intro: "Un mariage mixte réunit deux cultures, parfois deux langues, souvent deux façons de faire la fête. Le rôle du DJ est de donner sa place à chacune, puis de réunir tout le monde sur la même piste. Chez Myracoustic, tout se décide avec vous avant le jour J, dans votre application et lors de nos rendez-vous.",
+        nomBlocs: 'points', // bouton « Voir les 2 autres points » sur téléphone
+        blocs: [
+          { icone: ListMusic, titre: 'Deux répertoires, une seule soirée',
+            texte: "Chacun de vous construit ses playlists et les rattache à un moment de la soirée : vin d'honneur, dîner, soirée dansante. Vous décidez de ce qui accompagne le repas et de ce qui lance la piste." },
+          { icone: Users, titre: 'Vos familles proposent leurs chansons',
+            texte: "Depuis leur invitation en ligne, vos invités proposent leurs titres, sans créer de compte. Vous écoutez un extrait, puis vous acceptez ou refusez. Les incontournables de chaque famille arrivent jusqu'à vous." },
+          { icone: ListChecks, titre: 'Les traditions de chaque culture, au bon moment',
+            texte: "Chaque tradition devient un moment de votre déroulé, avec sa musique, sa durée, les personnes qui interviennent et vos consignes. Le jour J, nous suivons ce déroulé avec vous." },
+          { icone: Ban, titre: 'Ce que vous ne voulez pas entendre',
+            texte: "Vous indiquez vos coups de cœur, mais aussi vos interdits. C'est utile quand un titre ou un style ne convient pas à l'une des deux familles." },
+          { icone: UserPlus, titre: 'Un proche de chaque famille pour vous aider',
+            texte: "Vous pouvez inviter vos témoins ou des membres de vos familles dans l'application. Chacun a son propre accès, pour compléter les playlists et préparer les animations avec vous." },
+          { icone: Mic, titre: 'Discours et prises de parole',
+            texte: "Un micro sans fil est compris dans la prestation. Un proche peut prendre la parole, ou traduire un moment important pour les invités qui ne parlent pas français." },
+        ],
+        liens: [
+          { t: 'Nous accompagnons les mariages à ' },
+          { t: 'Nantes', href: '/dj-mariage-nantes' }, { t: ', ' },
+          { t: 'Angers', href: '/dj-mariage-angers' }, { t: ', ' },
+          { t: 'Rennes', href: '/dj-mariage-rennes' }, { t: ' et ' },
+          { t: 'Saint-Nazaire', href: '/dj-mariage-saint-nazaire' },
+          { t: '. À lire aussi : ' },
+          { t: 'notre prestation de DJ pour votre mariage', href: '/mariage' }, { t: ', ' },
+          { t: "l'application pour organiser votre mariage", href: '/organisation-mariage' }, { t: ' et ' },
+          { t: 'les 7 questions à poser avant de choisir son DJ', href: '/guide-dj-mariage' }, { t: '.' },
+        ],
+      },
+      pivot: {
+        titre: 'Et tout le reste est compris',
+        texte: "Une seule équipe prépare et anime votre soirée, du premier rendez-vous à la dernière danse. Vous avez un seul contact pour le DJ, le son, la lumière et le film.",
+        inclus: [
+          'DJ et animation de votre soirée',
+          'Sonorisation adaptée à votre lieu',
+          'Mise en lumière de la piste de danse',
+          'Film souvenir de votre soirée, monté et offert sous un mois',
+          "Application d'organisation, pour vous et vos proches",
+        ],
+      },
+    },
+    // Questions propres à la porte : affichées en tête de la FAQ et déclarées à Google (page.js).
+    faq: [
+      { q: "Qu'est-ce qu'un DJ pour mariage mixte ?",
+        a: "C'est un DJ qui prépare la soirée avec les deux cultures du couple : deux répertoires, les traditions de chaque famille et des invités qui n'ont pas les mêmes habitudes de fête. Chez Myracoustic, tout se décide avec vous avant le jour J." },
+      { q: "Connaissez-vous la musique de nos deux cultures ?",
+        a: "Chaque culture a ses titres incontournables, et c'est vous qui les connaissez le mieux. Vous nous les indiquez dans votre application, vos invités peuvent en proposer, et Myrio prépare la soirée à partir de là. Nous en parlons dès le premier rendez-vous." },
+      { q: "Comment faire pour qu'aucune des deux familles ne se sente oubliée ?",
+        a: "Nous fixons avec vous, avant le jour J, la place de chaque répertoire : les moments réservés à chaque culture et ceux où tout le monde se retrouve. Le soir même, Myrio adapte la musique à la réaction de la piste." },
+      { q: "Peut-on prévoir des danses ou des rituels traditionnels ?",
+        a: "Oui. Vous les inscrivez dans le déroulé de votre soirée, avec la musique, la durée et les personnes qui interviennent. Nous reprenons chaque détail avec vous un mois avant le mariage." },
+      { q: "Nos familles peuvent-elles proposer des chansons ?",
+        a: "Oui. Chaque invité reçoit un lien personnel et peut proposer ses chansons, sans créer de compte. C'est vous qui acceptez ou refusez chaque proposition." },
     ],
   },
 };

@@ -13,7 +13,11 @@ import Reveal from '../components/Reveal';
    Le cadre de téléphone reprend les classes .mss-tel de MariageSansStressClient.js.
 
    Ordinateur : la liste (titre + texte) à gauche, le téléphone à droite.
-   Téléphone : des pastilles à toucher (libellé court), le texte de l'écran choisi, puis le téléphone. */
+   Téléphone : des pastilles à toucher (libellé court), le texte de l'écran choisi, puis le téléphone.
+
+   Variante « méthode » (porte mariage mixte) : quand la porte fournit `etapes` au lieu de `ecrans`,
+   le point 1 devient une liste d'étapes numérotées, avec une seule capture (`visuel`) à côté.
+   Sur téléphone, les étapes passent avant la capture : le texte d'abord. */
 
 // Espace insécable devant la ponctuation double : jamais de « : » ou « ? » en début de ligne.
 const insecable = (texte) => texte.replace(/ ([:;?!])/g, ' $1');
@@ -23,8 +27,10 @@ export default function PorteSection({ porte, cta }) {
   const [actif, setActif] = useState(0);
   // Sur téléphone, les blocs de détail au-delà du 4e se déplient à la demande (ils restent dans la page).
   const [toutVoir, setToutVoir] = useState(false);
-  const total = section.ecrans.length;
-  const ecran = section.ecrans[actif];
+  // Sans `ecrans`, la porte présente une méthode en étapes (`etapes`) : pas d'onglets.
+  const ecrans = section.ecrans ?? [];
+  const total = ecrans.length;
+  const ecran = ecrans[actif];
 
   // Flèches du clavier : même comportement que des onglets (un seul arrêt de tabulation).
   const auClavier = (e, i) => {
@@ -34,7 +40,7 @@ export default function PorteSection({ porte, cta }) {
     e.preventDefault();
     const suivant = (i + pas + total) % total;
     setActif(suivant);
-    document.getElementById(`porte-onglet-${section.ecrans[suivant].cle}`)?.focus();
+    document.getElementById(`porte-onglet-${ecrans[suivant].cle}`)?.focus();
   };
 
   return (
@@ -81,6 +87,35 @@ export default function PorteSection({ porte, cta }) {
           transition: opacity 0.25s ease-out;
         }
         .porte-legende { display: none; }
+        .porte-etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+        .porte-etape { display: flex; gap: 18px; }
+        .porte-etape-rail { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+        .porte-etape-numero {
+          flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+          display: inline-flex; align-items: center; justify-content: center;
+          font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 16px;
+          background: color-mix(in srgb, var(--lime) 12%, transparent);
+          border: 1.5px solid color-mix(in srgb, var(--lime) 55%, transparent);
+          color: var(--lime);
+        }
+        .porte-etape-trait {
+          flex: 1; width: 2px; min-height: 20px; margin: 6px 0;
+          background: linear-gradient(to bottom, color-mix(in srgb, var(--lime) 35%, transparent), var(--separator));
+        }
+        .porte-etape:last-child .porte-etape-trait { display: none; }
+        .porte-etape-corps { min-width: 0; padding-bottom: 28px; }
+        .porte-etape:last-child .porte-etape-corps { padding-bottom: 0; }
+        .porte-etape h3 {
+          font-family: var(--font-display), sans-serif; font-weight: 700;
+          font-size: 19px; line-height: 1.25; margin: 8px 0;
+        }
+        .porte-etape p { color: var(--text-muted); font-size: 16px; line-height: 1.7; margin: 0; max-width: 540px; }
+        .porte-figure { margin: 0; }
+        .porte-figure img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+        .porte-figure figcaption {
+          margin: 18px auto 0; max-width: 300px; text-align: center; text-wrap: balance;
+          color: var(--text-muted); font-size: 14px; line-height: 1.55;
+        }
         .porte-details { margin-top: clamp(56px,8vw,96px); }
         .porte-details-grille {
           display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
@@ -139,6 +174,8 @@ export default function PorteSection({ porte, cta }) {
         }
         @media (max-width: 860px) {
           .porte-grille { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+          .porte-grille-etapes { gap: 40px; }
+          .porte-etape p { max-width: none; }
           .porte-liste { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
           .porte-item {
             width: auto; align-items: center;
@@ -170,6 +207,41 @@ export default function PorteSection({ porte, cta }) {
           </p>
         </Reveal>
 
+        {section.etapes && (
+          <Reveal className="porte-grille porte-grille-etapes">
+            {/* role="list" : Safari retire le rôle de liste quand les puces sont masquées. */}
+            <ol className="porte-etapes" role="list">
+              {section.etapes.map((etape, i) => (
+                <li key={etape.titre} className="porte-etape">
+                  <span className="porte-etape-rail" aria-hidden="true">
+                    <span className="porte-etape-numero">{i + 1}</span>
+                    <span className="porte-etape-trait" />
+                  </span>
+                  <div className="porte-etape-corps">
+                    <h3>{insecable(etape.titre)}</h3>
+                    <p>{insecable(etape.texte)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <figure className="porte-figure">
+              <div className="mss-tel">
+                <div className="mss-tel-ecran">
+                  <span className="mss-tel-ilot" aria-hidden="true" />
+                  {/* Capture WebP déjà à la bonne taille (390 × 844, double densité) : pas d'optimisation Next à refaire */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={section.visuel.src} alt={section.visuel.alt}
+                    width={780} height={1688} loading="lazy" decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption>{insecable(section.visuel.legende)}</figcaption>
+            </figure>
+          </Reveal>
+        )}
+
+        {section.ecrans && (
         <Reveal className="porte-grille">
           <div className="porte-liste" role="tablist" aria-label="Écrans de l'application" aria-orientation="vertical">
             {section.ecrans.map((e, i) => {
@@ -216,6 +288,7 @@ export default function PorteSection({ porte, cta }) {
             <p className="porte-legende" aria-live="polite">{insecable(ecran.texte)}</p>
           </div>
         </Reveal>
+        )}
 
         {section.details && (
           <div className="porte-details">
@@ -242,7 +315,7 @@ export default function PorteSection({ porte, cta }) {
             {!toutVoir && section.details.blocs.length > 4 && (
               <button type="button" className="porte-details-plus mss-focusable" aria-expanded="false" aria-controls="porte-details-grille" onClick={() => setToutVoir(true)}>
                 <ChevronDown size={18} aria-hidden="true" />
-                Voir les {section.details.blocs.length - 4} autres usages
+                Voir les {section.details.blocs.length - 4} autres {section.details.nomBlocs ?? 'usages'}
               </button>
             )}
             <p className="porte-liens">

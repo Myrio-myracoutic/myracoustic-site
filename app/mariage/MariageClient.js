@@ -461,6 +461,8 @@ ${HERO_MARIAGE_CSS}
             {autresVilles.map((c) => (
               <LienPastille key={c.slug} href={`/dj-mariage-${c.slug}`}>DJ mariage {c.nom}</LienPastille>
             ))}
+            {/* Page « mariage mixte » (09/12) : ces liens l'aident à être trouvée par Google. */}
+            <LienPastille href="/dj-mariage-mixte">DJ pour mariage mixte</LienPastille>
           </div>
         </Reveal>
       </section>

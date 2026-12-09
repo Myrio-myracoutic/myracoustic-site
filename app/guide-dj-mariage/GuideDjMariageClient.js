@@ -284,6 +284,7 @@ export default function GuideDjMariageClient() {
                 {[
                   { href: '/mariage', label: 'Nos prestations mariage' },
                   { href: '/organisation-mariage', label: "L'application pour organiser votre mariage" },
+                  { href: '/dj-mariage-mixte', label: 'DJ pour mariage mixte' },
                   ...CITIES.map((c) => ({ href: `/dj-mariage-${c.slug}`, label: `DJ mariage ${c.nom}` })),
                 ].map((l) => (
                   <li key={l.href}>

@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: '/evenement-entreprise', label: 'Entreprises' },
   { href: '/evenements-prives',    label: 'Particuliers' },
   { href: '/organisation-mariage', label: 'Application de mariage' },
+  { href: '/dj-mariage-mixte',     label: 'DJ mariage mixte' },
 ];
 
 const CITY_LINKS = [
@@ -36,7 +37,7 @@ const LEGAL_LINKS = [
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/mon-espace') || pathname?.startsWith('/auth') || pathname?.startsWith('/devis') || pathname?.startsWith('/admin') || pathname?.startsWith('/invitation') || pathname?.startsWith('/proposition') || pathname?.startsWith('/rendez-vous') || pathname === '/dj-mariage' || pathname === '/mariage-sans-stress' || pathname === '/organisation-mariage') return null;
+  if (pathname?.startsWith('/mon-espace') || pathname?.startsWith('/auth') || pathname?.startsWith('/devis') || pathname?.startsWith('/admin') || pathname?.startsWith('/invitation') || pathname?.startsWith('/proposition') || pathname?.startsWith('/rendez-vous') || pathname === '/dj-mariage' || pathname === '/mariage-sans-stress' || pathname === '/organisation-mariage' || pathname === '/dj-mariage-mixte') return null;
   return (
     <footer style={{
       background: '#060e16',

@@ -38,6 +38,7 @@ export const PORTES_LABELS = {
   organisation: "Application d'organisation",
   video: 'Film de la soirée',
   photobooth: 'Photobooth',
+  mixte: 'Mariage mixte',
 };
 export const PORTES_VALUES = Object.keys(PORTES_LABELS);
 

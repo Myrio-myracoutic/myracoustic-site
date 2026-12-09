@@ -25,7 +25,7 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', h);
   }, []);
 
-  if (pathname?.startsWith('/mon-espace') || pathname?.startsWith('/auth') || pathname?.startsWith('/devis') || pathname?.startsWith('/admin') || pathname?.startsWith('/invitation') || pathname?.startsWith('/proposition') || pathname?.startsWith('/rendez-vous') || pathname === '/dj-mariage' || pathname === '/mariage-sans-stress' || pathname === '/organisation-mariage') return null;
+  if (pathname?.startsWith('/mon-espace') || pathname?.startsWith('/auth') || pathname?.startsWith('/devis') || pathname?.startsWith('/admin') || pathname?.startsWith('/invitation') || pathname?.startsWith('/proposition') || pathname?.startsWith('/rendez-vous') || pathname === '/dj-mariage' || pathname === '/mariage-sans-stress' || pathname === '/organisation-mariage' || pathname === '/dj-mariage-mixte') return null;
 
 
   const isActive = (href) =>

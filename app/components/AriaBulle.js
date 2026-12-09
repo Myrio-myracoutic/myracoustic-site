@@ -18,7 +18,7 @@ import { gtagEvent } from '../lib/gtag';
  */
 
 const API = process.env.NEXT_PUBLIC_ARIA_API || 'https://app.myracoustic.com/api/aria';
-const PAGES_SANS_ARIA = ['/mariage-sans-stress', '/dj-mariage', '/organisation-mariage', '/devis', '/rendez-vous'];
+const PAGES_SANS_ARIA = ['/mariage-sans-stress', '/dj-mariage', '/organisation-mariage', '/dj-mariage-mixte', '/devis', '/rendez-vous'];
 const MEMOIRE = 'aria-conversation';
 const AVATAR = '/aria-avatar.webp';
 const RETRAIT_AVATAR = 36; // avatar des messages (28 px) + espace (8 px) : boutons alignés sur les bulles

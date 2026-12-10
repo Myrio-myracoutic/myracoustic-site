@@ -49,6 +49,7 @@ export const SERVICES = {
   brevo: 'Brevo (e-mails)',
   'google-agenda': 'Google Agenda',
   'google-drive': 'Google Drive',
+  'google-analytics': 'Google Analytics',
   mollie: 'Mollie',
   tidal: 'Tidal',
   'tidal-oauth': 'Tidal (connexion)',

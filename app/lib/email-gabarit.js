@@ -24,6 +24,19 @@ export const PIED_EMAIL = `  <tr><td style="padding:20px 16px 24px;text-align:ce
  * Bouton lime. `lien` doit déjà être sûr pour un attribut HTML (échappé par l'appelant s'il vient
  * d'une saisie). `marge` : marge CSS du bloc (centré par défaut).
  */
+/**
+ * Second bouton, sous le bouton lime : même largeur, contour clair, pour la réponse qui n'est pas
+ * l'action attendue (08/12 : « Je laisse ma place », « Non, nous avons fait un autre choix »).
+ * Mêmes règles que boutonEmail pour `lien` et `marge`.
+ */
+export function boutonEmailSecondaire(lien, texte, { marge = '0 auto 24px' } = {}) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:320px;margin:${marge};">
+      <tr><td style="border:1px solid rgba(255,255,255,0.35);border-radius:8px;text-align:center;">
+        <a href="${lien}" style="display:block;padding:13px 16px;color:#ffffff;font-size:15px;font-weight:700;line-height:20px;text-align:center;text-decoration:none;">${String(texte).trim()}</a>
+      </td></tr>
+    </table>`;
+}
+
 export function boutonEmail(lien, texte, { marge = '0 auto 24px' } = {}) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:320px;margin:${marge};">
       <tr><td style="background:#b8ef0b;border-radius:8px;text-align:center;">

@@ -1,9 +1,10 @@
-/* Lieux de réception partenaires (visibilité croisée, prospection lancée le 02/12/2026).
+/* Lieux de réception recommandés (recommandation croisée, prospection lancée le 02/12/2026 ;
+   on parle de recommandation, pas de partenariat, depuis le 10/12/2026).
    Règle : un lieu n'apparaît ici qu'après son accord pour être affiché. Rien d'inventé :
    chaque information vient du site officiel du lieu (source et date notées à côté),
    aucune photo sans autorisation écrite, aucune distance (règle du 19/11).
    Ajouter un lieu = ajouter un objet à cette liste, puis mettre à jour la date `modifie`
-   de /lieux-partenaires dans app/sitemap.js. */
+   de /lieux-recommandes dans app/sitemap.js. */
 export const LIEUX = [
   {
     // Source : abbayedetrizay.com/mariages et /une-histoire-de-famille, consultées le 02/12/2026.

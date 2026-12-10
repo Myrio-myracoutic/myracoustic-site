@@ -6,7 +6,8 @@ import { SectionLabel } from '../components/AnimatedWave';
 import { gtagEvent } from '../lib/gtag';
 import { LIEUX } from './lieux';
 
-/* Lieux de réception partenaires (05/12/2026).
+/* Lieux de réception recommandés (créée le 05/12/2026, renommée le 10/12/2026 : on parle de
+   recommandation, pas de partenariat).
    Mise en page en liste d'une colonne : une fiche par lieu, pleine largeur, qui tient aussi
    bien avec un seul lieu qu'avec quinze. Photo facultative sous le nom du lieu, seulement avec
    l'accord écrit du lieu et le nom du photographe ; pas de distance. Les données sont dans ./lieux.js. */
@@ -107,7 +108,7 @@ function FicheLieu({ lieu, premier }) {
           rel="noopener"
           aria-label={`Voir le site de ${lieu.nom} (nouvel onglet)`}
           className="lp-focus lp-lien"
-          onClick={() => gtagEvent('clic_lieu_partenaire', { lieu: lieu.id })}
+          onClick={() => gtagEvent('clic_lieu_recommande', { lieu: lieu.id })}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 44,
             color: 'var(--lime)', fontWeight: 600, fontSize: 16,
@@ -121,7 +122,7 @@ function FicheLieu({ lieu, premier }) {
   );
 }
 
-export default function LieuxPartenairesClient() {
+export default function LieuxRecommandesClient() {
   return (
     <div className="lp-page" style={{ padding: '120px 24px 96px' }}>
       <style>{CSS}</style>
@@ -129,7 +130,7 @@ export default function LieuxPartenairesClient() {
 
         {/* En-tête */}
         <header style={{ maxWidth: 720, marginBottom: 56 }}>
-          <SectionLabel>Lieux partenaires</SectionLabel>
+          <SectionLabel>Lieux recommandés</SectionLabel>
           <h1 style={{
             fontFamily: 'var(--font-display), sans-serif', fontWeight: 700,
             fontSize: 'clamp(32px, 5vw, 52px)', lineHeight: 1.1, marginBottom: 20,
@@ -137,15 +138,15 @@ export default function LieuxPartenairesClient() {
             Des lieux de réception que nous vous recommandons
           </h1>
           <p style={{ ...corps, fontSize: 18 }}>
-            Vous cherchez encore votre salle ? Voici les lieux avec qui nous travaillons en partenariat.
-            Avec chacun, nous préparons votre soirée en lien direct avec l&apos;équipe du lieu :
-            implantation, horaires, niveau sonore, accès.
+            Vous cherchez encore votre salle ? Chaque lieu de cette liste a accepté d&apos;y figurer,
+            et nous y préparons votre soirée en lien direct avec son équipe : implantation, horaires,
+            niveau sonore, accès.
           </p>
         </header>
 
         {/* Liste des lieux */}
         <section aria-labelledby="titre-liste" style={{ marginBottom: 80 }}>
-          <h2 id="titre-liste" style={titreSection}>Nos lieux partenaires</h2>
+          <h2 id="titre-liste" style={titreSection}>Les lieux que nous recommandons</h2>
           <ul style={{ listStyle: 'none', display: 'grid', gap: 20 }}>
             {LIEUX.map((lieu, i) => (
               <li key={lieu.id}><FicheLieu lieu={lieu} premier={i === 0} /></li>
@@ -166,7 +167,7 @@ export default function LieuxPartenairesClient() {
           <a
             href="/devis/mariage-contact"
             className="btn-primary lp-focus"
-            onClick={() => gtagEvent('funnel_step', { profil: 'mariage', step_name: 'partenaires_cta' })}
+            onClick={() => gtagEvent('funnel_step', { profil: 'mariage', step_name: 'lieux_recommandes_cta' })}
             style={{ minHeight: 48, fontSize: 16, fontFamily: 'var(--font-display), sans-serif' }}
           >
             Vérifier la disponibilité de ma date
@@ -186,11 +187,11 @@ export default function LieuxPartenairesClient() {
           <SectionLabel>Pour les lieux de réception</SectionLabel>
           <h2 id="titre-lieux" style={titreSection}>Vous accueillez des mariages ou des événements ?</h2>
           <p style={{ ...corps, marginBottom: 20, maxWidth: 680 }}>
-            Nous vous proposons un partenariat simple, fondé sur l&apos;échange :
+            Nous vous proposons de nous recommander mutuellement, simplement :
           </p>
           <ul style={{ listStyle: 'none', display: 'grid', gap: 14, marginBottom: 32, maxWidth: 720 }}>
             {[
-              "Une visibilité croisée : votre lieu présenté sur cette page et recommandé aux couples qui cherchent encore leur salle, Myracoustic présenté parmi vos prestataires.",
+              "Une recommandation croisée : votre lieu présenté sur cette page et recommandé aux couples qui cherchent encore leur salle, Myracoustic recommandé à vos clients parmi vos prestataires.",
               "Une installation pensée pour votre lieu : horaires, niveau sonore, accès, alimentation électrique, et tout est testé avant l'arrivée des invités.",
               'Un seul interlocuteur pour le DJ, le son, la lumière et la vidéo.',
             ].map((texte) => (
@@ -202,9 +203,9 @@ export default function LieuxPartenairesClient() {
             ))}
           </ul>
           <a
-            href="mailto:contact@myracoustic.com?subject=Partenariat%20lieu%20de%20r%C3%A9ception"
+            href="mailto:contact@myracoustic.com?subject=Recommandation%20%E2%80%93%20lieu%20de%20r%C3%A9ception"
             className="btn-secondary lp-focus"
-            onClick={() => gtagEvent('contact_lieu_partenaire', { canal: 'email' })}
+            onClick={() => gtagEvent('contact_lieu_recommande', { canal: 'email' })}
             style={{ minHeight: 48, fontSize: 16 }}
           >
             <Mail size={17} strokeWidth={1.8} aria-hidden="true" />
@@ -214,7 +215,7 @@ export default function LieuxPartenairesClient() {
             contact@myracoustic.com ou{' '}
             <a href="tel:+33768533308" className="lp-focus lp-texte-lien"
               style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
-              onClick={() => gtagEvent('contact_lieu_partenaire', { canal: 'telephone' })}>
+              onClick={() => gtagEvent('contact_lieu_recommande', { canal: 'telephone' })}>
               07 68 53 33 08
             </a>
           </p>

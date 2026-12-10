@@ -282,6 +282,8 @@ export default function GuideDjMariageClient() {
               <p style={{ ...petitTitre, margin: '0 0 12px' }}>Pour aller plus loin</p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {[
+                  { href: '/conseils-mariage/musique-mariage', label: 'Musique de mariage : que choisir à chaque moment' },
+                  { href: '/conseils-mariage', label: 'Tous nos conseils mariage' },
                   { href: '/mariage', label: 'Nos prestations mariage' },
                   { href: '/organisation-mariage', label: "L'application pour organiser votre mariage" },
                   { href: '/dj-mariage-mixte', label: 'DJ pour mariage mixte' },

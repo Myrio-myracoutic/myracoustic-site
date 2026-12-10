@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { href: '/evenements-prives',    label: 'Particuliers' },
   { href: '/organisation-mariage', label: 'Application de mariage' },
   { href: '/dj-mariage-mixte',     label: 'DJ mariage mixte' },
+  { href: '/conseils-mariage',     label: 'Conseils mariage' },
 ];
 
 const CITY_LINKS = [

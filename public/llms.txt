@@ -20,6 +20,8 @@ L'application de mariage Myracoustic est un espace en ligne compris dans la pres
 
 - [Accueil](https://myracoustic.com/) : présentation générale — son, lumière, vidéo et DJ pour mariages, événements privés et entreprises.
 - [Mariage](https://myracoustic.com/mariage) : prestations, accompagnement et formules mariage (Ambiance Festive, Expérience Signature, Mariage d'Exception). Devis personnalisé après un échange avec un conseiller.
+- [Conseils mariage](https://myracoustic.com/conseils-mariage) : les articles de Myrio (DJ depuis 26 ans) pour préparer son mariage.
+- [Musique de mariage : que choisir à chaque moment de la journée](https://myracoustic.com/conseils-mariage/musique-mariage) : article signé Myrio. Entrée à la cérémonie (église, mairie, cérémonie laïque), sortie, vin d'honneur, entrée dans la salle, repas, gâteau, ouverture de bal, soirée dansante : ce qu'il faut choisir à chaque moment, des idées de titres, une méthode en six étapes et les questions fréquentes.
 - [Guide : 7 questions à poser avant de choisir son DJ de mariage](https://myracoustic.com/guide-dj-mariage) : article signé Myrio (DJ depuis 26 ans), avec pour chaque question la réponse à attendre et ce que fait Myracoustic.
 - [Application de mariage](https://myracoustic.com/organisation-mariage) : l'application pour organiser son mariage, comprise avec la prestation DJ — liste d'invités et réponses, plan de table, menu, faire-part, playlists, déroulé du jour J, photos des invités.
 - [DJ pour mariage mixte](https://myracoustic.com/dj-mariage-mixte) : Myracoustic, DJ spécialisé dans les mariages mixtes. Comment se prépare la soirée d'un couple de deux cultures — les deux répertoires dans les playlists, les chansons proposées par les invités des deux familles, les traditions inscrites dans le déroulé, un accès pour les proches.
@@ -41,4 +43,4 @@ L'application de mariage Myracoustic est un espace en ligne compris dans la pres
 - [Instagram](https://www.instagram.com/myracoustic.com_off/)
 - [YouTube](https://www.youtube.com/channel/UCwkJIzar5kZ30lZDRoQGCHg)
 
-Mis à jour le 9 décembre 2026.
+Mis à jour le 10 décembre 2026.

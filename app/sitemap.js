@@ -14,7 +14,10 @@ export default function sitemap() {
     // Portes d'entrée mariage (mariage-sans-stress/portes.js) : pages indexées.
     { path: '/organisation-mariage',       modifie: '2026-11-30', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/dj-mariage-mixte',           modifie: '2026-12-10', priority: 0.8, changeFrequency: 'monthly' },
-    { path: '/guide-dj-mariage',           modifie: '2026-12-09', priority: 0.6, changeFrequency: 'monthly' },
+    // Rubrique « Conseils mariage » (conseils-mariage/articles.mjs) : la page sommaire, puis un article par ligne.
+    { path: '/conseils-mariage',                 modifie: '2026-12-10', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/conseils-mariage/musique-mariage', modifie: '2026-12-10', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/guide-dj-mariage',           modifie: '2026-12-10', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/sonorisation-nantes',        modifie: '2026-11-18', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/sonorisation-angers',        modifie: '2026-11-19', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/sonorisation-saint-nazaire', modifie: '2026-11-19', priority: 0.8, changeFrequency: 'monthly' },

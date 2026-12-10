@@ -5,7 +5,7 @@ import { PORTES } from '../mariage-sans-stress/portes';
 // mariage de deux cultures). Titre sous 70 caractères avec « — Myracoustic » (limite de Bing).
 const TITLE = "DJ mariage mixte : deux cultures, une seule piste";
 const DESCRIPTION =
-  "DJ pour mariage mixte autour de Nantes, Rennes et Angers : vos deux répertoires et vos traditions, préparés avec vous. Son, lumière et film compris.";
+  "DJ spécialisé dans les mariages mixtes à Nantes, Rennes et Angers : vos deux répertoires et vos traditions, préparés avec vous. Son, lumière et film compris.";
 
 // Porte d'entrée « mariage mixte » (voir mariage-sans-stress/portes.js) : page d'arrivée des
 // publicités pour les couples de deux cultures qui cherchent leur DJ.

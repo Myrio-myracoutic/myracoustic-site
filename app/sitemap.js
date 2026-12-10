@@ -13,7 +13,7 @@ export default function sitemap() {
     { path: '/mariage',                    modifie: '2026-12-09', priority: 0.9, changeFrequency: 'monthly' },
     // Portes d'entrée mariage (mariage-sans-stress/portes.js) : pages indexées.
     { path: '/organisation-mariage',       modifie: '2026-11-30', priority: 0.8, changeFrequency: 'monthly' },
-    { path: '/dj-mariage-mixte',           modifie: '2026-12-09', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/dj-mariage-mixte',           modifie: '2026-12-10', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/guide-dj-mariage',           modifie: '2026-12-09', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/sonorisation-nantes',        modifie: '2026-11-18', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/sonorisation-angers',        modifie: '2026-11-19', priority: 0.8, changeFrequency: 'monthly' },

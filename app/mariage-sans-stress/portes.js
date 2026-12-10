@@ -139,7 +139,9 @@ export const PORTES = {
     hero: {
       label: 'DJ mariage mixte',
       titre: "Deux cultures, deux familles, une seule piste de danse.",
-      sousTitre: "Votre DJ pour un mariage mixte autour de Nantes, Rennes et Angers. Vos deux répertoires et vos traditions, préparés avec vous. Son, lumière et film de votre soirée : tout compris.",
+      // « DJ spécialisé dans les mariages mixtes » : formule voulue par Myrio (10/12). Elle s'appuie
+      // sur la méthode décrite plus bas, jamais sur un nombre de mariages ni sur une culture citée.
+      sousTitre: "Votre DJ spécialisé dans les mariages mixtes, autour de Nantes, Rennes et Angers. Vos deux répertoires et vos traditions, préparés avec vous. Son, lumière et film de votre soirée : tout compris.",
       // Phrases qui défilent sous le titre (à la place de celles de /mariage-sans-stress).
       mots: [
         'Vos deux répertoires dans la même soirée',
@@ -152,7 +154,7 @@ export const PORTES = {
       id: 'deux-cultures',
       label: 'Mariage mixte',
       titre: 'Vos deux cultures, réunies dans la même soirée',
-      intro: "Un mariage mixte, ce sont deux répertoires, deux façons de faire la fête et des invités qui ne se connaissent pas encore. Tout se prépare avec vous, bien avant le jour J.",
+      intro: "Un mariage mixte, ce sont deux répertoires, deux façons de faire la fête et des invités qui ne se connaissent pas encore. C'est notre spécialité : tout se prépare avec vous, bien avant le jour J.",
       etapes: [
         { titre: 'On commence par vous écouter',
           texte: "Un premier rendez-vous en visio, gratuit. Vous nous parlez de vos deux familles, des moments qui comptent pour chacune et de ce que vous ne voulez surtout pas entendre." },
@@ -172,7 +174,7 @@ export const PORTES = {
       // se lit seule (définition), chaque bloc répond à une inquiétude précise du couple.
       details: {
         titre: "DJ pour mariage mixte : comment se prépare la soirée",
-        intro: "Un mariage mixte réunit deux cultures, parfois deux langues, souvent deux façons de faire la fête. Le rôle du DJ est de donner sa place à chacune, puis de réunir tout le monde sur la même piste. Chez Myracoustic, tout se décide avec vous avant le jour J, dans votre application et lors de nos rendez-vous.",
+        intro: "Un mariage mixte réunit deux cultures, parfois deux langues, souvent deux façons de faire la fête. Le rôle du DJ est de donner sa place à chacune, puis de réunir tout le monde sur la même piste. Myracoustic est spécialisé dans les mariages mixtes : tout se décide avec vous avant le jour J, dans votre application et lors de nos rendez-vous.",
         nomBlocs: 'points', // bouton « Voir les 2 autres points » sur téléphone
         blocs: [
           { icone: ListMusic, titre: 'Deux répertoires, une seule soirée',
@@ -214,8 +216,8 @@ export const PORTES = {
     },
     // Questions propres à la porte : affichées en tête de la FAQ et déclarées à Google (page.js).
     faq: [
-      { q: "Qu'est-ce qu'un DJ pour mariage mixte ?",
-        a: "C'est un DJ qui prépare la soirée avec les deux cultures du couple : deux répertoires, les traditions de chaque famille et des invités qui n'ont pas les mêmes habitudes de fête. Chez Myracoustic, tout se décide avec vous avant le jour J." },
+      { q: "Qu'est-ce qu'un DJ spécialisé dans les mariages mixtes ?",
+        a: "C'est un DJ qui prépare la soirée avec les deux cultures du couple : deux répertoires, les traditions de chaque famille et des invités qui n'ont pas les mêmes habitudes de fête. Chez Myracoustic, c'est une méthode : tout se décide avec vous avant le jour J." },
       { q: "Connaissez-vous la musique de nos deux cultures ?",
         a: "Chaque culture a ses titres incontournables, et c'est vous qui les connaissez le mieux. Vous nous les indiquez dans votre application, vos invités peuvent en proposer, et Myrio prépare la soirée à partir de là. Nous en parlons dès le premier rendez-vous." },
       { q: "Comment faire pour qu'aucune des deux familles ne se sente oubliée ?",

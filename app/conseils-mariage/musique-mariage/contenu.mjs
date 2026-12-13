@@ -22,8 +22,8 @@ export const ARTICLE = {
   resume: "Entrée à la cérémonie, vin d'honneur, gâteau, ouverture de bal, soirée : ce qu'il faut choisir à chaque moment, avec des idées de titres.",
   auteur: 'Myrio',
   fonction: 'DJ et fondateur de Myracoustic',
-  publie: '2026-12-10',
-  modifie: '2026-12-10',
+  publie: '2026-12-13',
+  modifie: '2026-12-13',
   lecture: 9, // minutes (environ 1 800 mots)
   image: '/particuliers-hero.jpg',
   imageAlt: 'Musique de mariage : les conseils de Myracoustic',

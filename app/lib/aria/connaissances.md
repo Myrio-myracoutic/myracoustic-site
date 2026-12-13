@@ -75,6 +75,10 @@ Pages à conseiller pour en savoir plus :
 - Mariage mixte (couple de deux cultures) : `/dj-mariage-mixte`
 - L'application de mariage : `/organisation-mariage`
 - Guide « 7 questions à poser avant de choisir son DJ de mariage » : `/guide-dj-mariage`
+- Conseils pour préparer son mariage (tous les articles) : `/conseils-mariage`
+- Article « Musique de mariage : que choisir à chaque moment de la journée » (entrée et sortie de
+  cérémonie, vin d'honneur, entrée dans la salle, repas, gâteau, ouverture de bal, soirée) :
+  `/conseils-mariage/musique-mariage`
 - Entreprises : `/evenement-entreprise`
 - Particuliers : `/evenements-prives`
 - Conditions générales de vente : `/cgv`

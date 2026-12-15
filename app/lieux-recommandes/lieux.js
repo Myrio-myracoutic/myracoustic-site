@@ -22,22 +22,8 @@ export const LIEUX = [
     ],
     site: 'https://abbayedetrizay.com/mariages/',
   },
-  {
-    // Source : valdecaratel.com (accueil, /le-site-1 et /vos-espaces-d-exeption), consultées le 09/12/2026.
-    // Intérêt pour le partenariat exprimé par téléphone à Myrio le 09/12/2026. Texte à faire valider
-    // par le lieu avant la mise en ligne. Pas de photo tant que le lieu n'en a pas autorisé une par
-    // écrit, avec le nom du photographe (même champ `photo` que l'Abbaye de Trizay).
-    id: 'val-de-caratel',
-    nom: 'Le Val de Caratel',
-    commune: 'Louisfert',
-    departement: 'Loire-Atlantique',
-    resume:
-      "Un château « à la française » du XVIIe siècle, inscrit aux Monuments historiques, blotti à mi-vallon entre étangs et forêts au pays de Châteaubriant. Il accueille mariages, fêtes de famille et séminaires, jusque dans son amphithéâtre de plein air.",
-    reperes: [
-      { label: 'Cérémonie', texte: "En extérieur, face au château et à l'étang" },
-      { label: 'Réception', texte: 'Au Convivium, 140 invités à table' },
-      { label: 'Hébergement', texte: "28 couchages sur place : l'Orangerie, l'Ermitage et la Closerie" },
-    ],
-    site: 'https://www.valdecaratel.com/',
-  },
 ];
+
+/* En attente avant publication (ne pas ajouter à LIEUX) :
+   - Le Val de Caratel (Louisfert) : texte pas encore validé par le lieu.
+   - Photo de l'Abbaye de Trizay : pas d'accord écrit ni de nom de photographe. */

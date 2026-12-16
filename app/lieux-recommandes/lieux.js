@@ -21,9 +21,32 @@ export const LIEUX = [
       { label: 'Dîner et soirée', texte: "Dans la Nef, jusqu'à 120 invités" },
     ],
     site: 'https://abbayedetrizay.com/mariages/',
+    // Photo tirée du site de l'Abbaye (wp-content/uploads/2026/08/2Q3A2008), sans personne dessus.
+    // Remise en ligne le 16/12 à la demande de Myrio, à titre d'aperçu : pas encore d'accord écrit
+    // de Sylvie ni de nom de photographe — à retirer si besoin.
+    photo: {
+      src: '/lieux/abbaye-de-trizay-nef.jpg',
+      largeur: 1200,
+      hauteur: 800,
+      alt: "La Nef de l'Abbaye de Trizay dressée pour un dîner de mariage, tables rondes sous les murs de pierre",
+      credit: null,
+    },
+  },
+  {
+    // Source : valdecaratel.com (accueil, /le-site-1 et /vos-espaces-d-exeption), consultées le 09/12/2026.
+    // Intérêt pour le partenariat exprimé par téléphone à Myrio le 09/12/2026. Remis en ligne le
+    // 16/12 à titre d'aperçu, avant validation du texte par le lieu — à retirer si besoin.
+    id: 'val-de-caratel',
+    nom: 'Le Val de Caratel',
+    commune: 'Louisfert',
+    departement: 'Loire-Atlantique',
+    resume:
+      "Un château « à la française » du XVIIe siècle, inscrit aux Monuments historiques, blotti à mi-vallon entre étangs et forêts au pays de Châteaubriant. Il accueille mariages, fêtes de famille et séminaires, jusque dans son amphithéâtre de plein air.",
+    reperes: [
+      { label: 'Cérémonie', texte: "En extérieur, face au château et à l'étang" },
+      { label: 'Réception', texte: 'Au Convivium, 140 invités à table' },
+      { label: 'Hébergement', texte: "28 couchages sur place : l'Orangerie, l'Ermitage et la Closerie" },
+    ],
+    site: 'https://www.valdecaratel.com/',
   },
 ];
-
-/* En attente avant publication (ne pas ajouter à LIEUX) :
-   - Le Val de Caratel (Louisfert) : texte pas encore validé par le lieu.
-   - Photo de l'Abbaye de Trizay : pas d'accord écrit ni de nom de photographe. */
